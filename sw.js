@@ -1,6 +1,6 @@
 const prefix = 'dovis-portfolio-' + self.registration.scope + '-';
-const cacheName = prefix + '1';
-const files = ['index.html','about.html','contact.html','style.css','app.js','avatar.webp','dusk.webp',
+const cacheName = prefix + 'ember-2';
+const files = ['index.html','about.html','contact.html','style.css','app.js','avatar.webp','ember.jpg','ember.js','heat.js',
   'dm.woff','title.woff','manifest.webmanifest','mark.svg','icon-192.png','icon-512.png'];
 const urls = new Set(files.map(file => new URL(file,self.registration.scope).href));
 
