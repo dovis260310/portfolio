@@ -23,7 +23,7 @@ Từ thư mục chứa index.html, chạy `python -m http.server 8000` rồi m�
 
 Ảnh nền lấy từ [ghim do chủ website cung cấp](https://www.pinterest.com/pin/934989572664217151/), kích thước ban đầu 736 × 414. Ảnh nền và ảnh đại diện đã được phục hồi chi tiết bằng AI và nâng độ phân giải, không phải ảnh chụp 4K gốc. Quyền sử dụng ảnh tách biệt với giấy phép của thư viện.
 
-Hiệu ứng dựa trên [bài hướng dẫn Kujo Studio](https://kujo.studio/#/tutorials/shader-effects-inc-shaders) và [Shaders](https://github.com/shader-effects-inc/shaders). Trong ember.js, ImageTexture và FlowField tạo độ lệch nhẹ ở vùng lửa. Trình duyệt thiếu WebGPU sẽ hiển thị hiệu ứng CSS. Nút ngọn lửa tắt chuyển động và lưu lựa chọn trên thiết bị. Trang cũng tôn trọng tùy chọn giảm chuyển động của hệ điều hành.
+Hiệu ứng dựa trên [bài hướng dẫn Kujo Studio](https://kujo.studio/#/tutorials/shader-effects-inc-shaders) và [Shaders](https://github.com/shader-effects-inc/shaders). Trong ember.js, ImageTexture và FlowField tạo độ lệch nhẹ ở vùng lửa. Trình duyệt thiếu WebGPU sẽ hiển thị hiệu ứng CSS. Nút ngọn lửa tắt chuyển động và lưu lựa chọn trên thiết bị. Nếu thiết bị yêu cầu giảm chuyển động, trang mặc định tắt hiệu ứng. Người xem vẫn có thể chủ động bật bằng nút ngọn lửa.
 
 GitHub Pages dùng trực tiếp bản heat.js đã đóng gói. Chỉ cần chạy các lệnh dưới đây nếu muốn đóng gói lại thư viện.
 

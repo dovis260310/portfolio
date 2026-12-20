@@ -97,13 +97,13 @@ if (!reduced.matches) {
 }
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   document.addEventListener('pointermove',e => {
-    if(reduced.matches || document.body.classList.contains('calm')) return;
+    if(document.body.classList.contains('calm')) return;
     $('.glow').style.setProperty('--x',e.clientX+'px');
     $('.glow').style.setProperty('--y',e.clientY+'px');
   });
   all('.magnetic').forEach(el => {
     el.onpointermove = e => {
-      if(reduced.matches || document.body.classList.contains('calm')) return;
+      if(document.body.classList.contains('calm')) return;
       const box = el.getBoundingClientRect();
       const x = (e.clientX-box.left)/box.width-.5, y = (e.clientY-box.top)/box.height-.5;
       el.style.setProperty('--dx',x*10+'px');

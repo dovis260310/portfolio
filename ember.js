@@ -3,9 +3,9 @@
   const host = document.querySelector('.gpu');
   const sparks = document.querySelector('#sparks');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = true, shader, pending = false;
-  try { enabled = localStorage.getItem('dovis-ember') !== 'off' } catch {}
-  const active = () => enabled && !motion.matches;
+  let preference = null, shader, pending = false;
+  try { preference = localStorage.getItem('dovis-ember') } catch {}
+  const active = () => preference === 'on' || (preference !== 'off' && !motion.matches);
   // Draw each ember at the display's physical pixel density (up to UHD).
   const ctx = sparks.getContext('2d', {alpha:true});
   let frame = 0, particles = [], previous = 0, clock = 0, width = 0, height = 0;
@@ -138,19 +138,24 @@
     const on = active();
     document.body.classList.toggle('calm',!on);
     toggle.setAttribute('aria-pressed',String(on));
-    toggle.hidden = motion.matches;
-    toggle.style.display = motion.matches ? 'none' : '';
+    document.documentElement.classList.toggle('motion-on',on);
     
     if (on && !shader) startHeat();
     syncPlayback();
   }
   toggle.addEventListener('click',()=>{
-    enabled = !enabled;
-    try { localStorage.setItem('dovis-ember',enabled ? 'on':'off') } catch {}
+    preference = active() ? 'off' : 'on';
+    try { localStorage.setItem('dovis-ember',preference) } catch {}
     refresh();
   });
   document.addEventListener('visibilitychange',syncPlayback);
-  motion.addEventListener('change',refresh);
+  motion.addEventListener('change',()=>{
+    if(motion.matches && preference==='on'){
+      preference=null;
+      try{localStorage.removeItem('dovis-ember')}catch{}
+    }
+    refresh();
+  });
   addEventListener('pageshow',event=>{if(event.persisted)refresh()});
   refresh();
 })();

@@ -103,7 +103,7 @@ footer{min-height:66px;font-size:.83rem}
 }
 @media(max-width:375px){:root{--gutter:14px}nav{gap:24px}.email{font-size:.88rem}.panel .tile{flex-direction:column;min-height:80px}}
 @media(max-height:720px){main{padding-block:20px}header{min-height:68px;padding-top:12px}footer{min-height:60px;padding-bottom:8px}.links{margin-top:22px}.portrait{width:94px}.name{font-size:4rem}.tile{min-height:94px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;transform:none!important}.intro,.glow{display:none}output{left:0;right:0;margin:auto;width:fit-content}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) :is(*),html:not(.motion-on) *:before,html:not(.motion-on) *:after{animation:none!important;transition:none!important;transform:none!important}.intro,html:not(.motion-on) .glow{display:none}html:not(.motion-on) output{left:0;right:0;margin:auto;width:fit-content}}
 
 /* Ember Glass. Keep the cat on the open side of the composition. */
 :root{
@@ -178,10 +178,10 @@ main{width:clamp(490px,46vw,800px);margin:0 6% 0 auto;padding-inline:0}
 @media(max-width:375px){.panel .tile{min-height:74px}.clock,#view{font-size:.8rem}.identity{margin-left:37%}}
 @media(max-height:670px){.index main{gap:19px;padding-block:12px}.index .links{margin-top:0}.identity .portrait{width:79px}.index .tile{min-height:78px}.identity .name{font-size:3.25rem}.index .tile svg{width:27px;height:27px}}
 @media(max-width:760px) and (orientation:landscape){.index main{flex-direction:row}.identity{margin:0}.index .links{width:55%}.photo{bottom:0}}
-@media(prefers-reduced-motion:reduce){.shimmer,.gpu,#sparks,.tile:after{display:none}}
+@media(prefers-reduced-motion:reduce){html:not(.motion-on) :is(.shimmer,.gpu,#sparks),html:not(.motion-on) .tile:after{display:none}}
 /* Browsers with View Transitions keep the page chrome fixed while content changes. */
 @view-transition{navigation:auto}
-@media(prefers-reduced-motion:no-preference){
+@media screen{
   body:not(.calm) main{view-transition-name:profile}
   body:not(.calm) nav a[aria-current]:after{view-transition-name:active-link}
   ::view-transition-group(active-link){animation-duration:.48s;animation-timing-function:cubic-bezier(.2,.85,.3,1)}
@@ -204,7 +204,7 @@ main{width:clamp(490px,46vw,800px);margin:0 6% 0 auto;padding-inline:0}
   .scene .photo{--focus:30%}
 }
 @media(prefers-reduced-motion:reduce){
-  ::view-transition-group(*),::view-transition-new(*),::view-transition-old(*){animation:none!important}
+  html:not(.motion-on)::view-transition-group(*),html:not(.motion-on)::view-transition-new(*),html:not(.motion-on)::view-transition-old(*){animation:none!important}
   .wait{opacity:1}
 }
 :root:has(.calm)::view-transition-group(*),:root:has(.calm)::view-transition-new(*),:root:has(.calm)::view-transition-old(*){animation:none!important}
