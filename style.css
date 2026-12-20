@@ -112,11 +112,12 @@ footer{min-height:66px;font-size:.83rem}
     linear-gradient(90deg,#16090552,transparent 27%,#2b0f0233 42%,#140904a8 64%,#100805bd),
     radial-gradient(ellipse at 36% 45%,transparent 22%,#1f0e066b 78%);
 }
-.photo{position:absolute;inset:0;background:url(ember.jpg) 43% 50%/cover;filter:saturate(.92) contrast(1.06)}
+.photo{position:absolute;inset:0;background:url(ember-4k.webp) 43% 50%/cover;filter:saturate(.92) contrast(1.06)}
 .gpu,.shimmer{position:absolute;inset:0;mask-image:radial-gradient(ellipse 40% 55% at 46% 4%,black 18%,transparent 87%);pointer-events:none}
 .gpu{opacity:0;transition:opacity 1s}
 .gpu.ready{opacity:.94}
-.shimmer{background:inherit;animation:heat 4.2s ease-in-out infinite alternate;opacity:.65}
+.photo:has(.ready) .shimmer{display:none}
+.shimmer{background:inherit;animation:heat 3.7s ease-in-out infinite alternate;opacity:.38}
 @keyframes heat{0%{transform:scale(1.01) skewX(-.4deg);filter:brightness(.94)}48%{transform:scale(1.02) skewX(.6deg);filter:brightness(1.09)}100%{transform:scale(1.006) skewX(-.5deg);filter:brightness(1.02)}}
 main{width:clamp(490px,46vw,800px);margin:0 6% 0 auto;padding-inline:0}
 .identity{display:flex;flex-direction:column;align-items:center}
@@ -142,15 +143,7 @@ main{width:clamp(490px,46vw,800px);margin:0 6% 0 auto;padding-inline:0}
 .scene #fire{visibility:hidden}
 .scene .photo{mask-image:none;inset:0;background-position:43% center}
 #sparks{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-#sparks i{position:absolute;bottom:-8%;background:#ffdfa0;box-shadow:0 0 4px 1px #ff782b,0 0 10px 2px #ff4e0070;border-radius:70%;animation:floatUp var(--life) linear infinite;opacity:0}
-@keyframes floatUp{
-  0%{opacity:0;transform:translate(0,0) rotate(24deg)}
-  12%{opacity:.95}
-  32%{transform:translate(var(--drift),-35vh) rotate(170deg);opacity:.34}
-  48%{opacity:.84}
-  73%{transform:translate(calc(var(--drift) * -.4),-81vh) rotate(370deg);opacity:.58}
-  100%{transform:translate(var(--drift),-112vh) rotate(460deg);opacity:0}
-}
+#sparks{width:100%;height:100%}
 .calm :is(.shimmer,.gpu,#sparks,.glow){display:none}
 .calm *,.calm *:before,.calm *:after{animation:none!important;transition:none!important}
 .calm .intro{display:none}
@@ -198,7 +191,7 @@ main{width:clamp(490px,46vw,800px);margin:0 6% 0 auto;padding-inline:0}
   ::view-transition-new(root){mix-blend-mode:normal;animation:flare .7s both}
   @keyframes evaporate{to{opacity:0;filter:blur(10px);transform:translateY(-24px) scale(1.045)}}
   @keyframes materialize{from{opacity:0;filter:blur(9px);transform:translateY(25px) scale(.95)}}
-  @keyframes flare{from{opacity:0}40%{opacity:1;filter:brightness(1.23) saturate(1.14)}to{opacity:1;filter:none}}
+  @keyframes flare{from{opacity:0}40%{opacity:1;filter:brightness(1.14) saturate(1.14)}to{opacity:1;filter:none}}
 }
 /* Match the photo crop exactly, even when the screen is narrower than 16:9. */
 .photo{container-type:size;--focus:43%;background-position:var(--focus) center;overflow:hidden}
@@ -215,3 +208,30 @@ main{width:clamp(490px,46vw,800px);margin:0 6% 0 auto;padding-inline:0}
   .wait{opacity:1}
 }
 :root:has(.calm)::view-transition-group(*),:root:has(.calm)::view-transition-new(*),:root:has(.calm)::view-transition-old(*){animation:none!important}
+
+/* Scale typography and glass controls on large native-resolution displays. */
+@media(min-width:1800px) and (min-height:950px){
+  :root{--unit:clamp(1px,min(.059vw,.106vh),2.25px);--gutter:5.6vw}
+  header{padding-top:calc(22 * var(--unit));min-height:calc(92 * var(--unit))}
+  footer{min-height:calc(84 * var(--unit));padding-bottom:calc(16 * var(--unit));font-size:calc(15 * var(--unit))}
+  nav{gap:3.3vw}
+  .brand svg{width:calc(103 * var(--unit))}
+  .controls{gap:calc(26 * var(--unit))}
+  nav a,.tile,.panel p,.panel .tile,.send,.email{font-size:calc(17 * var(--unit))}
+  #lang{font-size:calc(15 * var(--unit))}
+  #share,#fire,#copy{width:calc(44 * var(--unit));height:calc(44 * var(--unit))}
+  #share svg,#lang svg,#fire svg,footer svg,#copy svg,.send svg{width:calc(19 * var(--unit));height:calc(19 * var(--unit))}
+  .tools{gap:calc(18 * var(--unit))}
+  main{width:46vw}
+  .portrait{width:calc(162 * var(--unit));padding:calc(5 * var(--unit))}
+  .name{font-size:calc(118 * var(--unit));margin-top:calc(16 * var(--unit))}
+  .handle{font-size:calc(19 * var(--unit))}
+  .links{gap:calc(18 * var(--unit));margin-top:5vh}
+  .tile{min-height:calc(148 * var(--unit));border-radius:calc(24 * var(--unit));gap:calc(16 * var(--unit))}
+  .tile svg{width:calc(39 * var(--unit));height:calc(39 * var(--unit))}
+  .panel{width:min(100%,calc(550 * var(--unit)));border-radius:calc(32 * var(--unit));padding:calc(40 * var(--unit))}
+  .panel h1{font-size:calc(32 * var(--unit))}
+  .panel p,.panel .links{margin-top:calc(22 * var(--unit))}
+  .panel .tile,.send{min-height:calc(64 * var(--unit));border-radius:calc(17 * var(--unit))}
+  .panel .tile svg{width:calc(26 * var(--unit));height:calc(26 * var(--unit))}
+}
